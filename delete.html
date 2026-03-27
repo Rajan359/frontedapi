@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title >Delete User</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f4;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+
+        .container {
+            background-color: #fff;
+            padding: 30px 40px;
+            border-radius: 8px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+            width: 300px;
+            text-align: center;
+        }
+
+        h1 {
+            margin-bottom: 20px;
+            color: #333;
+        }
+
+        label {
+            display: block;
+            text-align: left;
+            margin-bottom: 5px;
+            font-weight: bold;
+        }
+
+        input[type="text"] {
+            width: 100%;
+            padding: 8px 10px;
+            margin-bottom: 15px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+        }
+
+        button {
+            padding: 10px 15px;
+            background-color: #e74c3c;
+            color: #fff;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background-color: #c0392b;
+        }
+
+        .message {
+            margin-top: 15px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+         <a href="http://127.0.0.1:5500/fronted/homkepage.html">🏠 Homepage</a><br>
+      <a href="http://127.0.0.1:5500/fronted/userregstration.html">➕ New User</a><br>
+      <a href="http://127.0.0.1:5500/fronted/alldata.html">📊 valid Data</a><br>
+ 
+      <a href="http://127.0.0.1:5500/fronted/alldatabase.html">➕ All Database data</a><br>
+          <a href="http://127.0.0.1:5500/fronted/update.html">update</a><br>
+    <h1>Delete User</h1>
+    <form id="deleteForm">
+        <label for="username">Username:</label>
+        <input type="text" id="username" name="username" required autocomplete="off">
+        <button type="submit">Delete User</button>
+    </form>
+    <div class="message" id="message"></div>
+</div>
+
+<script>
+document.getElementById("deleteForm").addEventListener("submit", async function(e) {
+    e.preventDefault();
+
+    const username = document.getElementById("username").value;
+
+    try {
+        const response = await fetch(`http://127.0.0.1:1234/delete/${username}`, {
+            method: "DELETE",
+            headers: {
+                "Content-Type": "application/json"
+            }
+        });
+
+        const result = await response.json();
+        document.getElementById("message").innerText = JSON.stringify(result);
+    } catch (error) {
+        console.error("Error:", error);
+        document.getElementById("message").innerText = "Something went wrong";
+    }
+});
+</script>
+
+</body>
+</html>

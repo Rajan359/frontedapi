@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Update User</title>
+<style>
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f2f6fc;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+}
+
+.container {
+    background-color: #fff;
+    padding: 30px 40px;
+    border-radius: 8px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    width: 350px;
+}
+
+h1 {
+    text-align: center;
+    color: #333;
+    margin-bottom: 20px;
+}
+
+.form-group {
+    margin-bottom: 15px;
+}
+
+label {
+    display: block;
+    font-weight: bold;
+    margin-bottom: 5px;
+}
+
+input[type="text"], input[type="email"] {
+    width: 100%;
+    padding: 8px 10px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+}
+
+button {
+    width: 100%;
+    padding: 10px;
+    background-color: #3498db;
+    color: #fff;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+}
+
+button:hover {
+    background-color: #2980b9;
+}
+
+.message {
+    margin-top: 15px;
+    font-weight: bold;
+    text-align: center;
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+      <a href="http://127.0.0.1:5500/fronted/alldatabase.html">➕ All Database data</a><br>
+            <a href="http://127.0.0.1:5500/fronted/homkepage.html">🏠 Homepage</a><br>
+      <a href="http://127.0.0.1:5500/fronted/userregstration.html">➕ New User</a><br>
+    <h1>Update User</h1>
+    <form id="updateForm">
+        <div class="form-group">
+            <label for="username">Username (cannot change):</label>
+            <input type="text" id="username" disabled>
+        </div>
+        <div class="form-group">
+            <label for="name">Name:</label>
+            <input type="text" id="name" required>
+        </div>
+        <div class="form-group">
+            <label for="email">Email:</label>
+            <input type="email" id="email" required>
+        </div>
+        <div class="form-group">
+            <label for="updated_by">Updated By:</label>
+            <input type="text" id="updated_by" required>
+        </div>
+        <button type="submit">Update User</button>
+    </form>
+    <div class="message" id="message"></div>
+</div>
+
+<script>
+// Set this dynamically or hardcode
+const usernameToEdit = "john_doe";
+
+// Load existing user data
+async function loadUser(username) {
+    try {
+        const response = await fetch(`http://127.0.0.1:1234/getuserU/${username}`);
+        const data = await response.json();
+        if (data.user) {
+            document.getElementById("username").value = data.user.username;
+            document.getElementById("name").value = data.user.name;
+            document.getElementById("email").value = data.user.email;
+            document.getElementById("updated_by").value = data.user.updated_by || '';
+        } else {
+            document.getElementById("message").innerText = "User not found";
+        }
+    } catch (err) {
+        console.error(err);
+        document.getElementById("message").innerText = "Error loading user";
+    }
+}
+
+// Submit update
+document.getElementById("updateForm").addEventListener("submit", async function(e) {
+    e.preventDefault();
+    const data = {
+        name: document.getElementById("name").value,
+        email: document.getElementById("email").value,
+        updated_by: document.getElementById("updated_by").value
+    };
+    try {
+        const response = await fetch(`http://127.0.0.1:1234/updateU/${usernameToEdit}`, {
+            method: "PATCH",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(data)
+        });
+        const result = await response.json();
+        document.getElementById("message").innerText = result.message;
+    } catch (err) {
+        console.error(err);
+        document.getElementById("message").innerText = "Update failed";
+    }
+});
+
+// Load user data when page loads
+window.onload = () => loadUser(usernameToEdit);
+</script>
+
+</body>
+</html>
